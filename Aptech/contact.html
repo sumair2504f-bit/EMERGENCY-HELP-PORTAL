@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Help - Emergency Help Portal</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-red: #8a0303;
+            --bg-dark: #050505;
+            --card-dark: #141414;
+            --text-gray: #b0b0b0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            padding-top: 76px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- EMERGENCY ALARM BAR (Top) --- */
+        .top-alarm-bar {
+            background-color: var(--primary-red);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: flashAlarm 1.5s infinite;
+            z-index: 1051;
+            position: relative;
+        }
+        @keyframes flashAlarm {
+            0%, 100% { background-color: var(--primary-red); }
+            50% { background-color: var(--dark-red); }
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+        }
+        .navbar-brand {
+            font-weight: 900;
+            color: white !important;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+        }
+        .navbar-brand span { color: var(--primary-red); }
+        .nav-link {
+            color: #ddd !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin: 0 10px;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-red) !important;
+        }
+
+        /* --- Header Section --- */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('https://picsum.photos/seed/contact/1920/600');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            text-align: center;
+            margin-bottom: 50px;
+            border-bottom: 1px solid #222;
+        }
+        .header-title {
+            font-weight: 900;
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+        }
+
+        /* --- Helpline List --- */
+        .helpline-box {
+            background: var(--card-dark);
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 15px;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.3s;
+            margin-bottom: 15px;
+        }
+        .helpline-box:hover {
+            border-color: var(--primary-red);
+            background: #1a1a1a;
+            transform: translateX(5px);
+        }
+        .helpline-info h5 { margin: 0; font-weight: 700; font-size: 1.1rem; }
+        .helpline-info small { color: var(--text-gray); }
+        .helpline-number {
+            font-family: monospace;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-red);
+        }
+
+        /* --- Form --- */
+        .contact-form-card {
+            background: var(--card-dark);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .form-control, .form-select {
+            background-color: #0a0a0a;
+            border: 1px solid #333;
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        .form-control:focus, .form-select:focus {
+            background-color: #0a0a0a;
+            border-color: var(--primary-red);
+            color: white;
+            box-shadow: none;
+        }
+        .btn-submit {
+            background: var(--primary-red);
+            color: white;
+            font-weight: 800;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            text-transform: uppercase;
+            width: 100%;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+        .btn-submit:hover {
+            background: var(--dark-red);
+            box-shadow: 0 0 20px rgba(255,0,0,0.4);
+        }
+
+        /* --- VISUAL IMAGE SECTION (New) --- */
+        .visual-section {
+            margin-top: 80px;
+            padding: 60px 0;
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://picsum.photos/seed/rescue/1920/600');
+            background-size: cover;
+            background-attachment: fixed; /* Parallax Effect */
+            background-position: center;
+            text-align: center;
+            border-top: 1px solid #333;
+            border-bottom: 1px solid #333;
+        }
+        .visual-content h2 {
+            font-weight: 800;
+            font-size: 2.5rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+        .visual-content p {
+            font-size: 1.1rem;
+            color: #ddd;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+        }
+
+        /* --- BIG FOOTER --- */
+        footer {
+            background-color: #000;
+            padding: 80px 0 20px 0;
+            border-top: 1px solid #222;
+        }
+        .footer-brand { font-weight: 900; font-size: 2rem; color: white; margin-bottom: 20px; display: inline-block; }
+        .footer-brand span { color: var(--primary-red); }
+        .footer-text { color: #777; line-height: 1.8; font-size: 0.95rem; }
+        .footer-heading { color: white; font-weight: 700; margin-bottom: 25px; font-size: 1.2rem; text-transform: uppercase; }
+        .footer-links a { display: block; color: #777; text-decoration: none; margin-bottom: 12px; transition: 0.3s; }
+        .footer-links a:hover { color: var(--primary-red); padding-left: 10px; }
+        .social-icons a {
+            display: inline-flex; width: 40px; height: 40px; background: #222; border-radius: 50%;
+            color: white; align-items: center; justify-content: center; margin-right: 10px;
+            transition: 0.3s; text-decoration: none;
+        }
+        .social-icons a:hover { background: var(--primary-red); transform: translateY(-5px); }
+        .footer-bottom { margin-top: 60px; padding-top: 20px; border-top: 1px solid #222; text-align: center; color: #555; font-size: 0.85rem; }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Emergency Alarm Bar -->
+    <div class="top-alarm-bar">
+        <i class="bi bi-exclamation-octagon-fill me-2"></i> EMERGENCY ALERT: Connect Immediately
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">HELP<span>PORTAL</span></a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./safety.html">Safety</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./contact.html">Get Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="container">
+            <h1 class="header-title">Get Help</h1>
+            <p class="text-white-50 mt-2">Request immediate assistance or contact our helplines.</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <section class="container mb-5">
+        <div class="row">
+            
+           
+            <!-- Right Column: Form -->
+            <div class="col-lg-7">
+                <div class="contact-form-card">
+                    <h3 class="text-white mb-4 fw-bold">Request Help Online</h3>
+                    <form id="helpForm">
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted">Full Name</label>
+                                <input type="text" class="form-control" placeholder="John Doe" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label text-muted">Phone Number</label>
+                                <input type="tel" class="form-control" placeholder="+1 234..." required>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label text-muted">Emergency Type</label>
+                            <select class="form-select" required>
+                                <option value="" selected disabled>Select Emergency Type...</option>
+                                <option value="medical">Medical Emergency</option>
+                                <option value="fire">Fire Outbreak</option>
+                                <option value="crime">Crime / Police</option>
+                                <option value="accident">Traffic Accident</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label text-muted">Message / Location Details</label>
+                            <textarea class="form-control" rows="5" placeholder="Describe the situation and your current location..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-submit">
+                            <i class="bi bi-send-fill me-2"></i> Submit Request
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- VISUAL IMAGE SECTION (Added to show image) -->
+    <section class="visual-section">
+        <div class="container visual-content">
+            <i class="bi bi-shield-check text-danger display-1 mb-3"></i>
+            <h2>We Are Here To Help You</h2>
+            <p>Our emergency response teams are available 24/7 to assist you in any critical situation. Stay safe, stay alert.</p>
+            <a href="index.html" class="btn btn-outline-light rounded-pill px-4">Back to Home</a>
+        </div>
+    </section>
+
+    <!-- BIG FOOTER START -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <!-- About Column -->
+                <div class="col-md-4 mb-5">
+                    <a href="index.html" class="footer-brand">HELP<span>PORTAL</span></a>
+                    <p class="footer-text">
+                        A dedicated platform designed to save lives by providing instant access to emergency services and critical safety information. Every second counts.
+                    n </p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-whatsapp"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Quick Links Column -->
+                <div class="col-md-4 mb-5">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html">Home</a>
+                        <a href="services.html">Emergency Services</a>
+                        <a href="safety.html">Safety Guidelines</a>
+                        <a href="#">About Us</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+
+                <!-- Contact Column -->
+                <div class="col-md-4 mb-5">
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-links">
+                        <a href="#"><i class="bi bi-geo-alt me-2 text-danger"></i> 123 Safe Street, City Center</a>
+                        <a href="#"><i class="bi bi-envelope me-2 text-danger"></i> support@helportal.com</a>
+                        <a href="#"><i class="bi bi-telephone me-2 text-danger"></i> +1 800 123 4567</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2023 Emergency Help Portal. TechOlympics Season 01.</p>
+                <p class="mb-0 mt-1 small text-secondary">Disclaimer: This is a demo project. In real emergencies, dial local numbers immediately.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- BIG FOOTER END -->
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Form Submit Logic
+        $(document).ready(function(){
+            $('#helpForm').on('submit', function(e){
+                e.preventDefault();
+                alert("Help Request Sent Successfully!\n\nOur team has been notified. Please stay calm.");
+                this.reset();
+            });
+        });
+    </script>
+</body>
+</html>

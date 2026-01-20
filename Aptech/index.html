@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Help Portal - Ultimate</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-red: #ff0000;
+            --dark-red: #8a0303;
+            --bg-dark: #050505;
+            --card-dark: #141414;
+            --text-gray: #b0b0b0;
+            --glass: rgba(20, 20, 20, 0.8);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* --- EMERGENCY ALARM BAR (Top) --- */
+        .top-alarm-bar {
+            background-color: var(--primary-red);
+            color: white;
+            text-align: center;
+            padding: 10px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: flashAlarm 1.5s infinite;
+            z-index: 1051;
+            position: relative;
+        }
+        @keyframes flashAlarm {
+            0%, 100% { background-color: var(--primary-red); }
+            50% { background-color: var(--dark-red); }
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background-color: rgba(5, 5, 5, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #222;
+        }
+        .navbar-brand {
+            font-weight: 900;
+            color: white !important;
+            font-size: 1.5rem;
+            letter-spacing: -1px;
+        }
+        .navbar-brand span { color: var(--primary-red); }
+        .nav-link {
+            color: #ddd !important;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin: 0 10px;
+            position: relative;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-red) !important;
+        }
+
+        /* --- Hero Section --- */
+        .hero-section {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://picsum.photos/seed/emergency/1920/1080');
+            background-size: cover;
+            background-position: center;
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-title {
+            font-weight: 900;
+            font-size: 4.5rem;
+            text-transform: uppercase;
+            color: white;
+            text-shadow: 0 0 30px rgba(255, 0, 0, 0.6);
+            margin-bottom: 1rem;
+            animation: slideDown 1s ease-out;
+        }
+        .hero-desc {
+            font-size: 1.3rem;
+            color: #ccc;
+            margin-bottom: 2.5rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* Siren Button */
+        .siren-btn {
+            background: transparent;
+            border: 3px solid var(--primary-red);
+            color: var(--primary-red);
+            padding: 20px 50px;
+            font-size: 1.5rem;
+            font-weight: 800;
+            border-radius: 100px;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px rgba(255,0,0,0.3);
+            transition: 0.3s;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .siren-btn:hover {
+            background: var(--primary-red);
+            color: white;
+            box-shadow: 0 0 50px rgba(255,0,0,0.8);
+            transform: scale(1.05);
+        }
+        .siren-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* --- Section Styling --- */
+        .section-padding {
+            padding: 100px 0;
+        }
+        .section-title {
+            text-align: center;
+            font-weight: 800;
+            text-transform: uppercase;
+            color: white;
+            margin-bottom: 4rem;
+            font-size: 2.5rem;
+            position: relative;
+        }
+        .section-title span {
+            color: var(--primary-red);
+        }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 5px;
+            background: var(--primary-red);
+            margin: 15px auto 0;
+        }
+
+        /* --- Services Cards (Glassmorphism) --- */
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            height: 100%;
+            position: relative;
+        }
+        .service-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--primary-red);
+            background: rgba(255, 255, 255, 0.07);
+            box-shadow: 0 20px 50px rgba(255, 0, 0, 0.15);
+        }
+        .icon-box {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 0, 0, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+            color: var(--primary-red);
+            font-size: 2.5rem;
+            transition: 0.4s;
+            border: 2px solid transparent;
+        }
+        .service-card:hover .icon-box {
+            background: var(--primary-red);
+            color: white;
+            border-color: white;
+            transform: rotateY(360deg);
+        }
+        .service-name {
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+        }
+        .service-desc {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+        }
+        .call-btn {
+            background: white;
+            color: black;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: 0.3s;
+            display: inline-block;
+        }
+        .call-btn:hover {
+            background: var(--primary-red);
+            color: white;
+        }
+
+        /* --- Safety Guidelines --- */
+        .safety-section {
+            background-color: #0a0a0a;
+        }
+        .guideline-item {
+            background: var(--card-dark);
+            border-left: 5px solid var(--primary-red);
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            transition: 0.3s;
+        }
+        .guideline-item:hover {
+            transform: translateX(10px);
+            background: #1a1a1a;
+        }
+        .guideline-title {
+            font-weight: 800;
+            color: white;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+        }
+        .guideline-icon {
+            color: var(--primary-red);
+            margin-right: 15px;
+            font-size: 1.5rem;
+        }
+
+        /* --- BIG FOOTER --- */
+        footer {
+            background-color: #000;
+            padding: 80px 0 20px 0;
+            border-top: 1px solid #222;
+            position: relative;
+        }
+        .footer-brand {
+            font-weight: 900;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        .footer-brand span { color: var(--primary-red); }
+        .footer-text {
+            color: #777;
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        .footer-heading {
+            color: white;
+            font-weight: 700;
+            margin-bottom: 25px;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+        }
+        .footer-links a {
+            display: block;
+            color: #777;
+            text-decoration: none;
+            margin-bottom: 12px;
+            transition: 0.3s;
+        }
+        .footer-links a:hover {
+            color: var(--primary-red);
+            padding-left: 10px;
+        }
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: #222;
+            border-radius: 50%;
+            color: white;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            transition: 0.3s;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            background: var(--primary-red);
+            transform: translateY(-5px);
+        }
+        .footer-bottom {
+            margin-top: 60px;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            text-align: center;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+        /* Animations */
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="top-alarm-bar">
+        <i class="bi bi-exclamation-octagon-fill me-2"></i> EMERGENCY ALERT: Stay Calm & Follow Guidelines
+    </div>
+
+    <!-- Navbar -->
+     <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-siren"></i> HELP<span style="color:white">PORTAL</span></a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./Guidelines.html">Guidelines</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-danger text-white px-4 ms-3 rounded-pill" href="contact.html">Get Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section">
+        <div class="container">
+            <h1 class="hero-title">Emergency Help Portal</h1>
+            <p class="hero-desc">When every second counts, we provide immediate access to essential emergency services and life-saving information.</p>
+            
+            <button class="siren-btn" onclick="playSiren()">
+                <i class="bi bi-bell-fill me-2"></i> ACTIVATE ALARM
+            </button>
+            <p class="mt-3 text-white-50 small">Click to play emergency sound (Simulation)</p>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <div class="container">
+            <h2 class="section-title">Emergency <span>Services</span></h2>
+            <div class="row g-4">
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="bi bi-truck"></i></div>
+                        <h3 class="service-name">Ambulance</h3>
+                        <p class="service-desc">Immediate medical transport and paramedic assistance for critical patients.</p>
+                        <a href="tel:102" class="call-btn"><i class="bi bi-telephone-fill"></i> Call Now</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="bi bi-fire"></i></div>
+                        <h3 class="service-name">Fire Brigade</h3>
+                        <p class="service-desc">Rapid response for fire outbreaks, rescue operations, and hazmat incidents.</p>
+                        <a href="tel:101" class="call-btn"><i class="bi bi-telephone-fill"></i> Call Now</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="bi bi-shield-fill-check"></i></div>
+                        <h3 class="service-name">Police</h3>
+                        <p class="service-desc">Law enforcement support for crimes, accidents, theft, and public safety.</p>
+                        <a href="tel:100" class="call-btn"><i class="bi bi-telephone-fill"></i> Call Now</a>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-3">
+                    <div class="service-card">
+                        <div class="icon-box"><i class="bi bi-droplet-fill"></i></div>
+                        <h3 class="service-name">Blood Bank</h3>
+                        <p class="service-desc">Emergency blood supply coordination for hospitals and urgent surgeries.</p>
+                        <a href="tel:104" class="call-btn"><i class="bi bi-telephone-fill"></i> Call Now</a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="safety" class="section-padding safety-section">
+        <div class="container">
+            <h2 class="section-title">Safety <span>Guidelines</span></h2>
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    
+                    <div class="guideline-item">
+                        <div class="guideline-title"><i class="bi bi-heart-pulse guideline-icon"></i> Medical Emergencies</div>
+                        <p class="text-muted">Keep calm. Check the victim's breathing. If they are not breathing, begin CPR if trained. Do not move the victim unless in immediate danger. Call 102 immediately.</p>
+                    </div>
+
+                    <div class="guideline-item">
+                        <div class="guideline-title"><i class="bi bi-fire-extinguisher guideline-icon"></i> Fire Safety</div>
+                        <p class="text-muted">Stay low to avoid smoke inhalation. Touch doors with the back of your hand before opening; if hot, do not open. Stop, Drop, and Roll if clothes catch fire.</p>
+                    </div>
+
+                    <div class="guideline-item">
+                        <div class="guideline-title"><i class="bi bi-house-slash guideline-icon"></i> Natural Disasters</div>
+                        <p class="text-muted">Prepare an emergency kit. During earthquakes, Drop, Cover, and Hold On under sturdy furniture. Stay away from windows and glass.</p>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-5">
+                    <a href="#" class="footer-brand">HELP<span>PORTAL</span></a>
+                    <p class="footer-text">
+                        A dedicated platform designed to save lives by providing instant access to emergency services and critical safety information. Every second counts.
+                    </p>
+                    <div class="social-icons mt-4">
+                        <a href="https://www.facebook.com/"><i class="bi bi-facebook"></i></a>
+                        <a href="https://www.instagram.com/"><i class="bi bi-instagram"></i></a>
+                        <a href="https://www.whatsapp.com/"><i class="bi bi-whatsapp"></i></a>
+                        <a href="https://pk.linkedin.com/"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-5">
+                    <h5 class="footer-heading">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="#home">Home</a>
+                        <a href="#services">Emergency Services</a>
+                        <a href="#safety">Safety Guidelines</a>
+                        <a href="#">About Us</a>
+                        <a href="#">Privacy Policy</a>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-5">
+                    <h5 class="footer-heading">Contact Info</h5>
+                    <div class="footer-links">
+                        <a href="#"><i class="bi bi-geo-alt me-2 text-danger"></i> 123 Safe Street, City Center</a>
+                        <a href="#"><i class="bi bi-envelope me-2 text-danger"></i> support@helportal.com</a>
+                        <a href="#"><i class="bi bi-telephone me-2 text-danger"></i> +1 800 123 4567</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p class="mb-0">&copy; 2023 Emergency Help Portal. TechOlympics Season 01.</p>
+                <p class="mb-0 mt-1 small text-secondary">Disclaimer: This is a demo project. In real emergencies, dial local numbers immediately.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        function playSiren() {
+            const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            oscillator.type = 'sawtooth';
+            oscillator.frequency.value = 800; // Frequency
+            gainNode.gain.value = 0.1; // Volume
+            
+            oscillator.start();
+            
+            let sweep = 0;
+            const interval = setInterval(() => {
+                sweep += 0.1;
+                oscillator.frequency.value = 800 + Math.sin(sweep) * 400;
+            }, 50);
+
+            setTimeout(() => {
+                clearInterval(interval);
+                oscillator.stop();
+                alert("Emergency Alert Triggered! (Demo)");
+            }, 2000);
+        }
+
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 50) {
+                $('.navbar').css('box-shadow', '0 4px 20px rgba(0,0,0,0.5)');
+            } else {
+                $('.navbar').css('box-shadow', 'none');
+            }
+        });
+    </script>
+</body>
+</html>

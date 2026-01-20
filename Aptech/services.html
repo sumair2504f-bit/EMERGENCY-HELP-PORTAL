@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Services - Help Portal</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Theme Variables --- */
+        :root {
+            --primary-red: #e63946;
+            --dark-bg: #121212;
+            --card-bg: #1e1e1e;
+            --text-muted: #a0a0a0;
+            --footer-bg: #0b0b0b;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--dark-bg);
+            color: white;
+            padding-top: 76px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Navbar --- */
+        .navbar {
+            background: rgba(18, 18, 18, 0.95);
+            border-bottom: 1px solid #333;
+        }
+        .navbar-brand {
+            color: var(--primary-red) !important;
+            font-weight: 800;
+            font-size: 1.6rem;
+        }
+        .nav-link {
+            color: #fff !important;
+            font-weight: 600;
+            margin: 0 10px;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+        }
+
+        /* --- Header Section --- */
+        .page-header {
+            background: linear-gradient(rgba(0,0,0,0.8), rgba(0,0,0,0.8)), url('https://picsum.photos/seed/rescue/1920/600');
+            background-size: cover;
+            background-position: center;
+            padding: 100px 0;
+            margin-bottom: 40px;
+            text-align: center;
+        }
+        .header-title {
+            font-weight: 800;
+            font-size: 3.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+        .header-subtitle {
+            color: var(--primary-red);
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        /* --- Controls (Search & Filter) --- */
+        .controls-section {
+            background: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            border: 1px solid #333;
+        }
+        .search-input {
+            background: #2a2a2a;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 8px;
+            padding: 12px 20px;
+        }
+        .search-input:focus {
+            background: #2a2a2a;
+            color: white;
+            border-color: var(--primary-red);
+            box-shadow: none;
+        }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid #444;
+            color: #aaa;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary-red);
+            color: white;
+            border-color: var(--primary-red);
+        }
+
+        /* --- Service Cards --- */
+        .service-card {
+            background: var(--card-bg);
+            border: 1px solid #333;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .service-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(230, 57, 70, 0.2);
+            border-color: var(--primary-red);
+        }
+
+        /* Status Dot */
+        .status-indicator {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            display: flex;
+            align-items: center;
+            font-size: 0.75rem;
+            color: #4cd137;
+            font-weight: 700;
+        }
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #4cd137;
+            border-radius: 50%;
+            margin-right: 5px;
+            box-shadow: 0 0 10px #4cd137;
+            animation: blink 2s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .icon-box {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #2a2a2a, #1a1a1a);
+            border: 2px solid #333;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px auto;
+            color: var(--primary-red);
+            font-size: 3rem;
+            transition: 0.4s;
+        }
+        .service-card:hover .icon-box {
+            background: var(--primary-red);
+            color: white;
+            border-color: var(--primary-red);
+            transform: rotateY(360deg);
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .card-text {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        
+        .number-display {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            font-family: monospace;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .btn-action {
+            background-color: white;
+            color: var(--dark-bg);
+            border: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            width: 100%;
+            transition: 0.3s;
+        }
+        .btn-action:hover {
+            background-color: var(--primary-red);
+            color: white;
+        }
+
+        /* --- BIG FOOTER --- */
+        .main-footer {
+            background-color: var(--footer-bg);
+            margin-top: auto; /* Pushes footer to bottom */
+            border-top: 1px solid #222;
+            padding: 60px 0 20px 0;
+        }
+        .footer-logo {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: var(--primary-red);
+            text-decoration: none;
+        }
+        .footer-links a {
+            color: #888;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.2s;
+        }
+        .footer-links a:hover {
+            color: var(--primary-red);
+            padding-left: 5px;
+        }
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin-right: 15px;
+            transition: 0.3s;
+        }
+        .social-icons a:hover {
+            color: var(--primary-red);
+        }
+        .copyright-area {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+            text-align: center;
+            color: #555;
+            font-size: 0.85rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="index.html"><i class="bi bi-siren"></i> HELP<span style="color:white">PORTAL</span></a>
+            <button class="navbar-toggler bg-light" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item"><a class="nav-link" href="./index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="./services.html">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="./Guidelines.html">Guidelines</a></li>
+                    <li class="nav-item"><a class="nav-link btn btn-danger text-white px-4 ms-3 rounded-pill" href="contact.html">Get Help</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <div class="page-header">
+        <div class="container">
+            <p class="header-subtitle mb-2"><i class="bi bi-broadcast"></i> 24/7 Available</p>
+            <h1 class="header-title">Emergency Services</h1>
+            <p class="text-white-50 mt-3">Connecting you to immediate help when you need it most.</p>
+        </div>
+    </div>
+
+    <div class="container">
+        
+        <!-- Search & Filter Section -->
+        <div class="row justify-content-center mb-5">
+            <div class="col-lg-10">
+                <div class="controls-section">
+                    <div class="row align-items-center g-3">
+                        <!-- Filter Buttons -->
+                        <div class="col-md-7 d-flex flex-wrap gap-2 justify-content-center justify-content-md-start">
+                            <button class="filter-btn active" onclick="filterSelection('all')">All Services</button>
+                            <button class="filter-btn" onclick="filterSelection('medical')">Medical</button>
+                            <button class="filter-btn" onclick="filterSelection('police')">Police & Security</button>
+                            <button class="filter-btn" onclick="filterSelection('disaster')">Disaster</button>
+                        </div>
+                        <!-- Search Bar -->
+                        <div class="col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-dark text-secondary border-secondary"><i class="bi bi-search"></i></span>
+                                <input type="text" id="searchInput" class="form-control search-input border-secondary" placeholder="Search service..." onkeyup="searchFunction()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Services Grid -->
+        <div class="row g-4" id="servicesGrid">
+            
+            <!-- 1. Ambulance -->
+            <div class="col-lg-4 col-md-6 filter-item medical">
+                <div class="service-card">
+                    <div class="status-indicator"><div class="status-dot"></div> ONLINE</div>
+                    <div class="icon-box"><i class="bi bi-truck"></i></div>
+                    <h3 class="card-title">Ambulance</h3>
+                    <p class="card-text">Fastest medical transport team equipped with life-saving gear for critical patients.</p>
+                    <span class="number-display">102</span>
+                    <a href="tel:102" class="btn btn-action">Call Now</a>
+                </div>
+            </div>
+
+            <!-- 2. Fire Brigade -->
+            <div class="col-lg-4 col-md-6 filter-item disaster">
+                <div class="service-card">
+                    <div class="status-indicator"><div class="status-dot"></div> ONLINE</div>
+                    <div class="icon-box"><i class="bi bi-fire"></i></div>
+                    <h3 class="card-title">Fire Brigade</h3>
+                    <p class="card-text">Expert fire suppression teams and rescue operations for buildings and forests.</p>
+                    <span class="number-display">101</span>
+                    <a href="tel:101" class="btn btn-action">Call Now</a>
+                </div>
+            </div>
+
+            <!-- 3. Police -->
+            <div class="col-lg-4 col-md-6 filter-item police">
+                <div class="service-card">
+                    <div class="status-indicator"><div class="status-dot"></div> ONLINE</div>
+                    <div class="icon-box"><i class="bi bi-shield-fill-check"></i></div>
+                    <h3 class="card-title">Police</h3>
+                    <p class="card-text">Immediate response to crimes, accidents, theft, and public safety threats.</p>
+                    <span class="number-display">100</span>
+                    <a href="tel:100" class="btn btn-action">Call Now</a>
+                </div>
+            </div>
+
+            <!-- 4. Blood Bank -->
+            <div class="col-lg-4 col-md-6 filter-item medical">
+                <div class="service-card">
+                    <div class="status-indicator"><div class="status-dot"></div> ONLINE</div>
+                    <div class="icon-box"><i class="bi bi-droplet-fill"></i></div>
+                    <h3 class="card-title">Blood Bank</h3>
+                    <p class="card-text">Emergency blood supply coordination for hospitals and urgent surgeries.</p>
+                    <span class="number-display">104</span>
+                    <a href="tel:104" class="btn btn-action">Call Now</a>
+                </div>
+            </div>
+
+            <!-- 5. Disaster Management -->
+            <div class="col-lg-4 col-md-6 filter-item disaster">
+                <div class="service-card">
+                    <div class="status-indicator"><div class="status-dot"></div> ONLINE</div>
+                    <div class="icon-box"><i class="bi bi-house-slash"></i></div>
+                    <h3 class="card-title">Disaster Mgmt</h3>
+                    <p class="card-text">Response team for earthquakes, floods, cyclones, and large-scale evacuations.</p>
+                    <span class="number-display">108</span>
+                    <a href="tel:108" class="btn btn-action">Call Now</a>
+                </div>
+            </div>
+
+            <!-- 6. Women Helpline -->
+            <div class="col-lg-4 col-md-6 filter-item police">
+                <div class="service-card">
+                    <div class="status-indicator"><div class="status-dot"></div> ONLINE</div>
+                    <div class="icon-box"><i class="bi bi-person-hearts"></i></div>
+                    <h3 class="card-title">Women Helpline</h3>
+                    <p class="card-text">Dedicated support line for women safety, harassment, and domestic violence.</p>
+                    <span class="number-display">1091</span>
+                    <a href="tel:1091" class="btn btn-action">Call Now</a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="text-center mt-5 d-none">
+            <h3 class="text-secondary">No services found matching your search.</h3>
+        </div>
+
+    </div>
+
+    <!-- BIG FOOTER START -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="row">
+                <!-- Column 1: About -->
+                <div class="col-md-4 mb-4">
+                    <a href="index.html" class="footer-logo mb-3 d-block">HELP<span style="color:white">PORTAL</span></a>
+                    <p class="text-muted small">
+                        A dedicated platform to connect citizens with emergency services instantly. We believe every second counts in saving a life.
+                    </p>
+                </div>
+
+                <!-- Column 2: Quick Links -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-white fw-bold mb-3">Quick Links</h5>
+                    <div class="footer-links">
+                        <a href="index.html"><i class="bi bi-arrow-right-short"></i> Home</a>
+                        <a href="services.html"><i class="bi bi-arrow-right-short"></i> Services</a>
+                        <a href="safety.html"><i class="bi bi-arrow-right-short"></i> Safety Guidelines</a>
+                        <a href="contact.html"><i class="bi bi-arrow-right-short"></i> Contact Us</a>
+                    </div>
+                </div>
+
+                <!-- Column 3: Social & Contact -->
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-white fw-bold mb-3">Connect With Us</h5>
+                    <p class="text-muted small mb-3">Follow us for updates and safety alerts.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="bi bi-facebook"></i></a>
+                        <a href="#"><i class="bi bi-twitter-x"></i></a>
+                        <a href="#"><i class="bi bi-instagram"></i></a>
+                        <a href="#"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Copyright Area -->
+            <div class="copyright-area">
+                <p class="mb-0">&copy; 2023 Emergency Help Portal. TechOlympics Season 01.</p>
+                <p class="mb-0 mt-1" style="font-size: 0.75rem; color: #444;">Disclaimer: This is a demo project. In case of real emergency, dial local numbers immediately.</p>
+            </div>
+        </div>
+    </footer>
+    <!-- BIG FOOTER END -->
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Filter Functionality
+        function filterSelection(category) {
+            const cards = document.getElementsByClassName("filter-item");
+            const buttons = document.getElementsByClassName("filter-btn");
+            
+            // Toggle Active Button Class
+            for (let btn of buttons) {
+                btn.classList.remove("active");
+                if (btn.textContent.toLowerCase().includes(category) || (category === 'all' && btn.textContent.includes('All'))) {
+                    btn.classList.add("active");
+                }
+            }
+
+            // Show/Hide Cards
+            for (let i = 0; i < cards.length; i++) {
+                if (category === "all") {
+                    cards[i].style.display = "block";
+                } else {
+                    if (cards[i].classList.contains(category)) {
+                        cards[i].style.display = "block";
+                    } else {
+                        cards[i].style.display = "none";
+                    }
+                }
+            }
+        }
+
+        // Search Functionality
+        function searchFunction() {
+            const input = document.getElementById("searchInput").value.toLowerCase();
+            const cards = document.getElementsByClassName("filter-item");
+            let hasResults = false;
+
+            for (let i = 0; i < cards.length; i++) {
+                const title = cards[i].getElementsByClassName("card-title")[0].innerText.toLowerCase();
+                const desc = cards[i].getElementsByClassName("card-text")[0].innerText.toLowerCase();
+                
+                if (title.includes(input) || desc.includes(input)) {
+                    cards[i].style.display = "block";
+                    hasResults = true;
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+
+            // Toggle No Results Message
+            const noResultsMsg = document.getElementById("noResults");
+            if (!hasResults) {
+                noResultsMsg.classList.remove("d-none");
+            } else {
+                noResultsMsg.classList.add("d-none");
+            }
+        }
+    </script>
+</body>
+</html>
